@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#07070a">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Spotify Visualizer">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
+  <link rel="stylesheet" href="./style.css">
+  <title>Spotify Visualizer</title>
+</head>
+<body>
+  <main class="screen">
+    <div class="topline"><span class="dot"></span><span id="status">BEREIT</span><button id="settingsBtn" aria-label="Einstellungen">⚙</button></div>
+    <section class="player">
+      <div class="art-wrap">
+        <div class="halo"></div>
+        <img id="art" class="art" alt="Albumcover" src="./icons/cover-placeholder.svg">
+      </div>
+      <div class="track">
+        <div id="title" class="title">Deine Musik.</div>
+        <div id="artist" class="artist">Verbinde Spotify, um zu starten</div>
+        <div id="album" class="album"></div>
+      </div>
+      <div class="visualizer" aria-label="Dekorativer Audio-Visualizer">
+        <div class="bars" id="bars"></div>
+        <div class="viz-caption">NOW PLAYING</div>
+      </div>
+      <div class="controls">
+        <button id="prev" title="Vorheriger Titel">⏮</button>
+        <button id="play" class="play" title="Spotify öffnen">▶</button>
+        <button id="next" title="Nächster Titel">⏭</button>
+      </div>
+      <div class="footer"><span>SPOTIFY VISUALIZER</span><span id="clock"></span></div>
+    </section>
+    <section id="welcome" class="welcome">
+      <p>DEIN SOUND. DEIN LOOK.</p>
+      <h1>Dein persönlicher<br>Musik-Screen.</h1>
+      <button id="connect" class="primary">Mit Spotify verbinden</button>
+      <small>Deine Musik wird weiterhin direkt über Spotify abgespielt.</small>
+    </section>
+  </main>
+  <dialog id="settings">
+    <form method="dialog" class="dialog-inner">
+      <button class="close" value="cancel" aria-label="Schließen">×</button>
+      <p class="eyebrow">EINRICHTUNG</p><h2>Spotify verbinden</h2>
+      <label for="clientId">Spotify Client ID</label>
+      <input id="clientId" autocomplete="off" placeholder="Client ID aus dem Spotify Dashboard">
+      <label for="redirectUri">Redirect-URL</label>
+      <input id="redirectUri" autocomplete="url">
+      <p class="hint">Trage dieselbe Redirect-URL auch im Spotify Developer Dashboard ein. Sie muss exakt übereinstimmen und HTTPS verwenden.</p>
+      <button id="save" class="primary" value="default">Speichern & verbinden</button>
+      <button id="disconnect" class="secondary" value="cancel">Spotify-Verbindung trennen</button>
+    </form>
+  </dialog>
+  <script src="./app.js"></script>
+</body>
+</html>
